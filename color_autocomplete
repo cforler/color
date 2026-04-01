@@ -3,7 +3,7 @@ _color_completions()
     local cur
     cur="${COMP_WORDS[COMP_CWORD]}"
 
-    local opts="-b -i"
+    local opts="-b -i -f"
     local colors="black red green yellow blue pink cyan white reset"
 
     if [[ "$cur" == -* ]]; then
