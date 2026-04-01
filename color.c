@@ -150,12 +150,11 @@ void colormode(const char *colorcode, int flags) {
     if(r<1) break;
     register ssize_t w =  write(STDOUT_FILENO, buf, r);
     if(w!=r) fputs("error: failed to write input to stdout\n", stderr);
-
-    if(tty) {
-      register size_t s = strlen(NORMAL);
-      register ssize_t w =  write(STDOUT_FILENO, NORMAL, s);
-      if(w != (ssize_t) s) fputs("error: failed to write reset color code to stdout\n", stderr);
-    }
+  }
+  if(tty) {
+    register size_t s = strlen(NORMAL);
+    register ssize_t w =  write(STDOUT_FILENO, NORMAL, s);
+    if(w != (ssize_t) s) fputs("error: failed to write reset color code to stdout\n", stderr);
   }
 }
 
