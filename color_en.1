@@ -1,10 +1,11 @@
-.TH COLOR 1 "March 2026" "color" "User Commands"
+.TH COLOR 1 "April 2026" "color" "User Commands"
 .SH NAME
 color \- colorize text from standard input using ANSI terminal escape sequences
 .SH SYNOPSIS
 .B color
 .RB [ \-b ]
 .RB [ \-i ]
+.RB [ \-f ]
 .I color
 
 .SH DESCRIPTION
@@ -15,7 +16,7 @@ normal color mode.
 
 It is intended for use in pipes, shell scripts, or other command-line setups
 where text output should be displayed in color. The program accepts one color
-argument and optionally enables bold or high-intensity output. :contentReference[oaicite:1]{index=1}
+argument and optionally enables bold, high-intensity, or forced color output.
 
 .SH OPTIONS
 .TP
@@ -26,11 +27,21 @@ Use bold color output.
 .B \-i
 Use high-intensity color output.
 
+.TP
+.B \-f
+Force color output even when standard output is not a TTY. By default,
+.B color
+only emits escape sequences when stdout is connected to a terminal. This
+option overrides that check, which is useful when piping output to a file
+or another program that should retain the color codes.
+
 The options may be combined. For example,
 .B \-bi
 and
 .B \-ib
-both request bold high-intensity output. :contentReference[oaicite:2]{index=2}
+both request bold high-intensity output.
+.B \-bif
+requests bold high-intensity output with forced TTY mode.
 
 .SH ARGUMENTS
 .TP
@@ -59,7 +70,7 @@ The color name to use. Supported values are:
 
 The special value
 .B reset
-emits the reset escape sequence. :contentReference[oaicite:3]{index=3}
+emits the reset escape sequence.
 
 .SH OPERATION
 After parsing its command-line arguments,
@@ -67,7 +78,11 @@ After parsing its command-line arguments,
 selects the appropriate ANSI escape sequence for the requested color and mode.
 It writes that sequence to standard output, copies the incoming byte stream
 from standard input to standard output in blocks, and restores the terminal's
-normal color setting at the end. :contentReference[oaicite:4]{index=4}
+normal color setting at the end.
+
+Color output is suppressed when stdout is not a TTY, unless
+.B \-f
+is specified.
 
 .SH EXIT STATUS
 .TP
@@ -78,7 +93,7 @@ Successful execution.
 .B 1
 Invalid command-line usage, such as a missing color name, too many arguments,
 an unknown color, or an unsupported option. The program prints a usage message
-to standard error before exiting. :contentReference[oaicite:5]{index=5}
+to standard error before exiting.
 
 .SH EXAMPLES
 Print red text:
@@ -109,6 +124,13 @@ echo "Information" | color \-bi blue
 .fi
 
 .PP
+Force color codes into a file:
+.PP
+.nf
+echo "Information" | color \-f blue > output.txt
+.fi
+
+.PP
 Reset terminal formatting:
 .PP
 .nf
@@ -119,17 +141,18 @@ color reset
 The program prints the following usage message on invalid input:
 .PP
 .nf
-usage:color [-b] [-i] <color>
+usage:color [-b] [-i] [-f] <color>
 color := black|red|green|yellow|blue|pink|cyan|white|reset
 .fi
-:contentReference[oaicite:6]{index=6}
 
 .SH NOTES
 This program uses ANSI terminal escape sequences. It is therefore mainly useful
 in terminals that support ANSI color output.
 
-If the output is redirected to a file, the escape sequences are written to that
-file as plain bytes.
+By default, if the output is redirected to a file or pipe, the escape sequences
+are suppressed. Use
+.B \-f
+to force them.
 
 .SH FILES
 None.

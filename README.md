@@ -7,7 +7,7 @@ It is designed for use in pipes and shell scripts: `color` writes the requested 
 ## Usage
 
 ```
-color [-b] [-i] <color>
+color [-b] [-i] [-f] <color>
 ```
 
 ### Options
@@ -16,6 +16,7 @@ color [-b] [-i] <color>
 |--------|-------------|
 | `-b` | Bold output |
 | `-i` | High-intensity output |
+| `-f` | Force color output even when stdout is not a TTY (e.g. when piping into a file or another program) |
 | `-bi` | Bold **and** high-intensity output |
 
 ### Colors
@@ -38,6 +39,9 @@ echo "Warning" | color -i yellow
 
 # Bold high-intensity blue text
 echo "Information" | color -bi blue
+
+# Bold high-intensity blue, forced even when piped to a file
+echo "Information" | color -bif blue > output.txt
 
 # Reset terminal formatting
 color reset
@@ -95,7 +99,7 @@ man -L de color # German
 
 ## Notes
 
-- Color escape sequences are only written when stdout is a TTY. When redirected to a file, the raw ANSI bytes are written as-is.
+- By default, color escape sequences are only written when stdout is a TTY. Use `-f` to force color output even when piping to a file or another program.
 - The tool reads from stdin in blocks and is suitable for streaming use cases.
 
 ## Author
@@ -105,4 +109,3 @@ Christian Forler
 ## Acknowledgments
 
 This README was written by Claude, an AI assistant made by Anthropic.
-

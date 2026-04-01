@@ -1,10 +1,11 @@
-.TH COLOR 1 "März 2026" "color" "Benutzerkommandos"
+.TH COLOR 1 "April 2026" "color" "Benutzerkommandos"
 .SH NAME
 color \- färbt Text von stdin mit ANSI-Terminalfarben ein
 .SH ÜBERSICHT
 .B color
 .RB [ \-b ]
 .RB [ \-i ]
+.RB [ \-f ]
 .I color
 
 .SH BESCHREIBUNG
@@ -25,11 +26,23 @@ Aktiviert die fette Darstellung (bold).
 .B \-i
 Aktiviert eine intensive bzw. helle Farbdarstellung.
 
+.TP
+.B \-f
+Erzwingt die Ausgabe der ANSI-Escape-Sequenzen, auch wenn die Standardausgabe
+kein TTY ist. Standardmäßig gibt
+.B color
+keine Escape-Sequenzen aus, wenn die Ausgabe in eine Datei oder eine Pipe
+umgeleitet wird. Diese Option hebt diese Prüfung auf und ist nützlich, wenn
+Farbcodes explizit in Dateien oder nachfolgende Programme weitergegeben werden
+sollen.
+
 Die Optionen können kombiniert werden. Beispielsweise aktiviert
 .B \-bi
 oder
 .B \-ib
 eine fette intensive Farbe.
+.B \-bif
+aktiviert zusätzlich die erzwungene TTY-Ausgabe.
 
 .SH PARAMETER
 .TP
@@ -70,8 +83,12 @@ geschrieben. Danach liest das Programm blockweise von
 .B stdin
 und schreibt die gelesenen Daten nach
 .B stdout
-weiter. Nach Erreichen des Dateiende wird die normale Terminalfarbe
+weiter. Nach Erreichen des Dateiendes wird die normale Terminalfarbe
 wiederhergestellt.
+
+Die Farbausgabe wird unterdrückt, wenn stdout kein TTY ist, außer
+.B \-f
+ist gesetzt.
 
 .SH RÜCKGABEWERT
 Das Programm beendet sich im Erfolgsfall mit Status 0.
@@ -121,6 +138,13 @@ echo "Info" | color \-bi blue
 .fi
 
 .PP
+Farbcodes erzwungen in eine Datei schreiben:
+.PP
+.nf
+echo "Info" | color \-f blue > ausgabe.txt
+.fi
+
+.PP
 Farben zurücksetzen:
 .PP
 .nf
@@ -131,8 +155,10 @@ color reset
 Das Programm verwendet ANSI-Escape-Sequenzen. Die Ausgabe ist daher nur in
 Terminals sinnvoll, die ANSI-Farbcodes unterstützen.
 
-Wird die Ausgabe in eine Datei umgeleitet, so enthält diese ebenfalls die
-Escape-Sequenzen.
+Standardmäßig werden die Escape-Sequenzen unterdrückt, wenn die Ausgabe in
+eine Datei oder Pipe umgeleitet wird. Mit
+.B \-f
+können sie erzwungen werden.
 
 .SH DATEIEN
 Keine.
