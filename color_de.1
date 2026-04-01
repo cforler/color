@@ -1,0 +1,146 @@
+.TH COLOR 1 "März 2026" "color" "Benutzerkommandos"
+.SH NAME
+color \- färbt Text von stdin mit ANSI-Terminalfarben ein
+.SH ÜBERSICHT
+.B color
+.RB [ \-b ]
+.RB [ \-i ]
+.I color
+
+.SH BESCHREIBUNG
+.B color
+liest Text von der Standardeingabe, gibt zunächst einen ANSI-Farbcode aus,
+kopiert anschließend die eingehenden Daten unverändert auf die Standardausgabe
+und setzt am Ende die Terminalfarbe wieder auf den Normalzustand zurück.
+
+Das Programm eignet sich insbesondere für die Verwendung in Pipes oder zur
+Einfärbung von Textausgaben anderer Programme.
+
+.SH OPTIONEN
+.TP
+.B \-b
+Aktiviert die fette Darstellung (bold).
+
+.TP
+.B \-i
+Aktiviert eine intensive bzw. helle Farbdarstellung.
+
+Die Optionen können kombiniert werden. Beispielsweise aktiviert
+.B \-bi
+oder
+.B \-ib
+eine fette intensive Farbe.
+
+.SH PARAMETER
+.TP
+.I color
+Name der gewünschten Farbe. Zulässige Werte sind:
+.RS
+.PP
+.B black
+.br
+.B red
+.br
+.B green
+.br
+.B yellow
+.br
+.B blue
+.br
+.B pink
+.br
+.B cyan
+.br
+.B white
+.br
+.B reset
+.RE
+
+Der Wert
+.B reset
+gibt lediglich den ANSI-Reset-Code aus.
+
+.SH FUNKTIONSWEISE
+Nach dem Start wertet
+.B color
+die Kommandozeilenargumente aus und bestimmt daraus den gewünschten
+Farbmodus. Anschließend wird der zugehörige ANSI-Escape-Code auf
+.B stdout
+geschrieben. Danach liest das Programm blockweise von
+.B stdin
+und schreibt die gelesenen Daten nach
+.B stdout
+weiter. Nach Erreichen des Dateiende wird die normale Terminalfarbe
+wiederhergestellt.
+
+.SH RÜCKGABEWERT
+Das Programm beendet sich im Erfolgsfall mit Status 0.
+
+Bei fehlerhafter Verwendung wird eine Usage-Meldung auf die Standardfehlerausgabe
+geschrieben und das Programm mit Status 1 beendet.
+
+.SH FEHLER
+Eine Fehlermeldung wird ausgegeben, wenn
+.IP \(bu 2
+kein Farbname angegeben wurde,
+.IP \(bu 2
+mehr als ein Farbname angegeben wurde,
+.IP \(bu 2
+eine unbekannte Option verwendet wurde,
+.IP \(bu 2
+ein unbekannter Farbname angegeben wurde,
+.IP \(bu 2
+zu wenige oder zu viele Argumente übergeben wurden.
+
+.SH BEISPIELE
+Text rot einfärben:
+.PP
+.nf
+echo "Hallo Welt" | color red
+.fi
+
+.PP
+Text fett grün einfärben:
+.PP
+.nf
+echo "Erfolg" | color \-b green
+.fi
+
+.PP
+Text intensiv gelb einfärben:
+.PP
+.nf
+echo "Warnung" | color \-i yellow
+.fi
+
+.PP
+Text fett und intensiv blau einfärben:
+.PP
+.nf
+echo "Info" | color \-bi blue
+.fi
+
+.PP
+Farben zurücksetzen:
+.PP
+.nf
+color reset
+.fi
+
+.SH HINWEISE
+Das Programm verwendet ANSI-Escape-Sequenzen. Die Ausgabe ist daher nur in
+Terminals sinnvoll, die ANSI-Farbcodes unterstützen.
+
+Wird die Ausgabe in eine Datei umgeleitet, so enthält diese ebenfalls die
+Escape-Sequenzen.
+
+.SH DATEIEN
+Keine.
+
+.SH AUTOR
+Christian Forler
+
+.SH SIEHE AUCH
+.BR printf (1),
+.BR echo (1),
+.BR tput (1)
